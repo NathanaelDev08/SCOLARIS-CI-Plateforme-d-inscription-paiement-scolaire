@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>SCOLARIS CI - Inscription & Paiement scolaire en ligne</title>
+    
+    <!-- Meta tags -->
+    <meta name="description" content="SCOLARIS CI - Plateforme officielle d'inscription et paiement des frais scolaires pour collèges et lycées de Côte d'Ivoire. Orange Money, MTN MoMo, Wave, cartes bancaires.">
+    <meta name="keywords" content="inscription scolaire Côte d'Ivoire, paiement scolarité, collège, lycée, Orange Money, MTN, Wave, MENET, DESPS">
+    <meta name="author" content="SCOLARIS CI">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="SCOLARIS CI - Inscription & Paiement scolaire">
+    <meta property="og:description" content="Payez les frais de scolarité de vos enfants en ligne. Mobile Money, cartes, USSD.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://scolaris.ci">
+    <meta property="og:image" content="https://scolaris.ci/images/og-image.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23005A9C'/><circle cx='50' cy='40' r='20' fill='%23FFC107'/><text x='50' y='75' font-size='40' text-anchor='middle' fill='white'>📚</text></svg>">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ===== VARIABLES - COULEURS CÔTE D'IVOIRE ===== */
+        :root {
+            --orange-ci: #F28B30;
+            --orange-light: #FFE8D6;
+            --green-ci: #009E60;
+            --green-light: #E0F0E0;
+            --blue-ci: #005A9C;
+            --blue-light: #E6F0F9;
+            --yellow: #FFC107;
+            --white: #FFFFFF;
+            --grey-light: #F8F9FA;
+            --grey: #E9ECEF;
+            --grey-dark: #6C757D;
+            --black: #212529;
+            --red: #DC3545;
+            --success: #28A745;
+            
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+            --shadow: 0 5px 20px rgba(0,90,156,0.08);
+            --shadow-lg: 0 10px 30px rgba(242,139,48,0.12);
+            --border: 1px solid #E9ECEF;
+            --border-radius: 12px;
+            --border-radius-lg: 20px;
+            --border-radius-full: 50px;
+            
+            --transition: all 0.25s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== TYPOGRAPHIE ===== */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--blue-ci);
+            line-height: 1.2;
+        }
+
+        h1 { font-size: 2.8rem; letter-spacing: -0.02em; }
+        h2 { font-size: 2.2rem; }
+        h3 { font-size: 1.5rem; }
+        h4 { font-size: 1.2rem; }
+
+        .section-title {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title span {
+            color: var(--orange-ci);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: var(--orange-ci);
+            border-radius: 4px;
+        }
+
+        .text-center .section-title::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-subtitle {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-weight: 600;
+            color: var(--blue-ci);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* ===== ACCESSIBILITÉ ===== */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--blue-ci);
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            z-index: 9999;
+            border-radius: 0 0 8px 8px;
+            font-weight: 600;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        *:focus {
+            outline: 3px solid var(--orange-ci);
+            outline-offset: 3px;
+        }
+
+        /* ===== TOP BAR - MINISTÈRE ===== */
+        .top-bar {
+            background: var(--blue-ci);
+            color: white;
+            padding: 12px 0;
+            font-size: 0.85rem;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .top-info {
+            display: flex;
+            gap: 25px;
+        }
+
+        .top-info i {
+            margin-right: 8px;
+            color: var(--orange-ci);
+        }
+
+        .top-badge {
+            background: var(--orange-ci);
+            padding: 4px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+        }
+
+        .top-lang {
+            display: flex;
+            gap: 15px;
+        }
+
+        .top-lang a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .top-lang a.active {
+            background: white;
+            color: var(--blue-ci);
+            font-weight: 700;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 15px 0;
+            z-index: 1000;
+            border-bottom: var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(145deg, var(--blue-ci), #004A7C);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 26px;
+            font-weight: 700;
+            box-shadow: var(--shadow);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-main {
+            font-weight: 800;
+            font-size: 1.6rem;
+            color: var(--blue-ci);
+            letter-spacing: 1px;
+        }
+
+        .logo-sub {
+            font-size: 0.7rem;
+            color: var(--orange-ci);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 8px 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--orange-ci);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            transform: scaleX(1);
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--orange-ci);
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-icon {
+            color: var(--black);
+            font-size: 1.2rem;
+            position: relative;
+            text-decoration: none;
+        }
+
+        .nav-icon:hover {
+            color: var(--orange-ci);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--orange-ci);
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 700;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: var(--black);
+            margin: 5px 0;
+            transition: var(--transition);
+        }
+
+        .btn-login {
+            background: transparent;
+            color: var(--blue-ci);
+            border: 2px solid var(--blue-ci);
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .btn-login:hover {
+            background: var(--blue-ci);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-signup {
+            background: var(--orange-ci);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .btn-signup:hover {
+            background: var(--green-ci);
+            transform: translateY(-2px);
+        }
+
+        /* ===== BOUTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            gap: 12px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--orange-ci);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--blue-ci);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--blue-ci);
+            border: 2px solid var(--blue-ci);
+        }
+
+        .btn-outline:hover {
+            background: var(--blue-ci);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .btn-ci {
+            background: var(--green-ci);
+            color: white;
+        }
+
+        .btn-ci:hover {
+            background: var(--blue-ci);
+        }
+
+        .btn-large {
+            padding: 16px 40px;
+            font-size: 1rem;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            padding: 60px 0 80px;
+            background: linear-gradient(145deg, var(--white), var(--blue-light));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(242,139,48,0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0,90,156,0.1);
+            color: var(--blue-ci);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            border: 1px solid rgba(0,90,156,0.2);
+        }
+
+        .hero-badge i {
+            color: var(--orange-ci);
+        }
+
+        .hero h1 {
+            color: var(--blue-ci);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--orange-ci);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 8px;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background: rgba(242,139,48,0.15);
+            z-index: -1;
+        }
+
+        .hero p {
+            color: var(--grey-dark);
+            margin-bottom: 35px;
+            font-size: 1.1rem;
+            max-width: 90%;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 30px;
+            box-shadow: var(--shadow-lg);
+            border: 10px solid white;
+            transition: var(--transition);
+        }
+
+        .hero-image:hover img {
+            transform: scale(1.02);
+        }
+
+        .hero-offer {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: var(--green-ci);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 4px solid white;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-offer i {
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .hero-offer span {
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* ===== SERVICES - 3 PILIERS ===== */
+        .services {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: white;
+            border: var(--border);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--orange-ci);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--blue-ci), var(--orange-ci));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 90px;
+            height: 90px;
+            background: var(--blue-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2.5rem;
+            color: var(--blue-ci);
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--orange-ci);
+            color: white;
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--blue-ci);
+        }
+
+        .service-desc {
+            color: var(--grey-dark);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .service-link {
+            color: var(--orange-ci);
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .service-link:hover {
+            gap: 12px;
+            color: var(--blue-ci);
+        }
+
+        /* ===== PLATEFORME OFFICIELLE MENET ===== */
+        .platform-official {
+            background: linear-gradient(145deg, var(--blue-light), white);
+            padding: 80px 0;
+            border-top: 1px solid rgba(0,90,156,0.1);
+            border-bottom: 1px solid rgba(0,90,156,0.1);
+        }
+
+        .official-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .official-content h2 {
+            color: var(--blue-ci);
+            margin-bottom: 20px;
+        }
+
+        .official-badge {
+            display: inline-block;
+            background: var(--green-ci);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .fee-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 30px;
+            border: var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .fee-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px dashed var(--grey);
+        }
+
+        .fee-row:last-child {
+            border-bottom: none;
+        }
+
+        .fee-label {
+            font-weight: 600;
+            color: var(--black);
+        }
+
+        .fee-value {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--orange-ci);
+        }
+
+        .fee-value small {
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: var(--grey-dark);
+        }
+
+        .ussd-codes {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .ussd-item {
+            background: var(--grey-light);
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: var(--border);
+        }
+
+        .ussd-item i {
+            font-size: 1.5rem;
+            color: var(--orange-ci);
+        }
+
+        .ussd-code {
+            font-family: monospace;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--blue-ci);
+        }
+
+        .official-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            border: 10px solid white;
+        }
+
+        /* ===== MOYENS DE PAIEMENT ===== */
+        .payment-methods {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .methods-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .method-card {
+            background: white;
+            border: var(--border);
+            border-radius: 16px;
+            padding: 30px 25px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .method-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--orange-ci);
+            box-shadow: var(--shadow);
+        }
+
+        .method-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--grey-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2.2rem;
+            color: var(--blue-ci);
+            transition: var(--transition);
+        }
+
+        .method-card:hover .method-icon {
+            background: var(--orange-ci);
+            color: white;
+        }
+
+        .method-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--black);
+            font-size: 1.1rem;
+        }
+
+        .method-desc {
+            color: var(--grey-dark);
+            font-size: 0.8rem;
+        }
+
+        /* ===== ÉTAPES D'INSCRIPTION ===== */
+        .steps {
+            background: var(--blue-light);
+            padding: 80px 0;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .step-item {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border: 3px solid var(--orange-ci);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--orange-ci);
+            transition: var(--transition);
+        }
+
+        .step-item:hover .step-number {
+            background: var(--orange-ci);
+            color: white;
+        }
+
+        .step-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--blue-ci);
+            font-size: 1.2rem;
+        }
+
+        .step-desc {
+            color: var(--grey-dark);
+            font-size: 0.9rem;
+        }
+
+        /* ===== ÉTABLISSEMENTS PARTENAIRES ===== */
+        .schools {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .schools-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .school-card {
+            background: white;
+            border: var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            transition: var(--transition);
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .school-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+            border-color: var(--orange-ci);
+        }
+
+        .school-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--blue-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--blue-ci);
+        }
+
+        .school-info h4 {
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--black);
+            font-size: 1.1rem;
+        }
+
+        .school-info p {
+            color: var(--grey-dark);
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+        }
+
+        .school-tag {
+            background: var(--green-light);
+            color: var(--green-ci);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        /* ===== TÉMOIGNAGES ===== */
+        .testimonials {
+            background: var(--orange-light);
+            padding: 80px 0;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            border: var(--border);
+            position: relative;
+        }
+
+        .testimonial-card:hover {
+            border-color: var(--blue-ci);
+            box-shadow: var(--shadow);
+        }
+
+        .testimonial-quote {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            font-size: 5rem;
+            color: var(--orange-ci);
+            opacity: 0.1;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .testimonial-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--orange-ci);
+        }
+
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .testimonial-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--black);
+        }
+
+        .testimonial-info span {
+            color: var(--blue-ci);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .testimonial-text {
+            color: var(--grey-dark);
+            font-style: italic;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-rating {
+            color: #FFC107;
+            font-size: 1rem;
+            letter-spacing: 4px;
+        }
+
+        /* ===== SIMULATEUR DE FRAIS ===== */
+        .simulator {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .simulator-container {
+            background: linear-gradient(145deg, var(--blue-ci), #004A7C);
+            border-radius: 30px;
+            padding: 60px;
+            color: white;
+        }
+
+        .simulator-title {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .simulator-form {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            align-items: flex-end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--blue-ci);
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .form-group select,
+        .form-group input {
+            padding: 16px;
+            border: var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+        }
+
+        .simulator-result {
+            background: var(--orange-ci);
+            color: white;
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* ===== ESPACE ÉTABLISSEMENT ===== */
+        .espace-etablissement {
+            background: var(--blue-light);
+            padding: 80px 0;
+        }
+
+        .etablissement-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .etablissement-features {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .etablissement-features li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: var(--grey-dark);
+            font-size: 1rem;
+        }
+
+        .etablissement-features i {
+            color: var(--green-ci);
+            font-size: 1.2rem;
+        }
+
+        .etablissement-btn {
+            background: var(--orange-ci);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 30px;
+        }
+
+        .etablissement-btn:hover {
+            background: var(--green-ci);
+        }
+
+        .etablissement-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            border: 10px solid white;
+        }
+
+        /* ===== CONTACT & SUPPORT ===== */
+        .contact {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: var(--border);
+        }
+
+        .contact-info {
+            background: var(--blue-ci);
+            padding: 60px 50px;
+            color: white;
+        }
+
+        .contact-info h3 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 40px;
+        }
+
+        .contact-details {
+            margin-bottom: 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .contact-item i {
+            color: var(--orange-ci);
+            font-size: 1.3rem;
+            margin-top: 5px;
+        }
+
+        .contact-item h4 {
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .contact-item p {
+            margin-bottom: 0;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .contact-social {
+            display: flex;
+            gap: 15px;
+        }
+
+        .contact-social a {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.3rem;
+            transition: var(--transition);
+        }
+
+        .contact-social a:hover {
+            background: var(--orange-ci);
+            transform: translateY(-5px);
+        }
+
+        .contact-form {
+            padding: 60px 50px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 16px;
+            border: var(--border);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--orange-ci);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(242,139,48,0.1);
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--blue-ci);
+            color: white;
+            padding: 80px 0 40px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo .logo-icon {
+            background: white;
+            color: var(--blue-ci);
+        }
+
+        .footer-logo .logo-main {
+            color: white;
+        }
+
+        .footer-logo .logo-sub {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .footer-description {
+            color: rgba(255,255,255,0.8);
+            margin: 25px 0;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--orange-ci);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--orange-ci);
+            padding-left: 8px;
+        }
+
+        .footer-contact {
+            list-style: none;
+        }
+
+        .footer-contact li {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.95rem;
+        }
+
+        .footer-contact i {
+            color: var(--orange-ci);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .copyright {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-legal a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-legal a:hover {
+            color: var(--orange-ci);
+        }
+
+        .footer-partenaires {
+            display: flex;
+            gap: 25px;
+            margin-top: 20px;
+            font-size: 2rem;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 56px;
+            height: 56px;
+            background: var(--orange-ci);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+            box-shadow: var(--shadow-lg);
+            border: 2px solid white;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--blue-ci);
+            transform: translateY(-8px);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+            .services-grid,
+            .methods-grid,
+            .steps-grid,
+            .schools-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            
+            .hero .container,
+            .official-grid,
+            .etablissement-grid,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-image {
+                order: -1;
+            }
+            
+            .simulator-form {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .top-bar .container {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .top-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 80%;
+                height: 100vh;
+                flex-direction: column;
+                background: white;
+                padding: 100px 30px;
+                transition: 0.3s;
+                z-index: 999;
+                box-shadow: var(--shadow-lg);
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .menu-toggle {
+                display: block;
+                z-index: 1001;
+            }
+            
+            .menu-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(8px, 8px);
+            }
+            
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .menu-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(8px, -8px);
+            }
+            
+            .nav-icons {
+                display: none;
+            }
+            
+            .services-grid,
+            .methods-grid,
+            .steps-grid,
+            .schools-grid,
+            .testimonials-grid,
+            .ussd-codes {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .footer-legal {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .contact-info,
+            .contact-form {
+                padding: 40px 30px;
+            }
+            
+            .hero-offer {
+                position: static;
+                margin-top: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.8rem; }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .fee-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .school-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .testimonial-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip link -->
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+    <!-- Top Bar - MENET / DESPS -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-info">
+                <span><i class="fas fa-graduation-cap"></i> Plateforme officielle MENET/DESPS</span>
+                <span><i class="fas fa-calendar-alt"></i> Inscriptions 2026-2027 • Ouvert</span>
+                <span><i class="fas fa-phone-alt"></i> Support: 143</span>
+            </div>
+            <div class="top-badge">
+                <i class="fas fa-check-circle"></i> FCFA 6 000 (Public) / 3 000 (Privé)
+            </div>
+            <div class="top-lang">
+                <a href="#" class="active">FR</a>
+                <a href="#">EN</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#accueil" class="logo">
+                <div class="logo-icon">📚</div>
+                <div class="logo-text">
+                    <span class="logo-main">SCOLARIS</span>
+                    <span class="logo-sub">CI</span>
+                </div>
+            </a>
+            
+            <button class="menu-toggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-menu">
+                <li><a href="#accueil" class="active">Accueil</a></li>
+                <li><a href="#inscription">Inscription</a></li>
+                <li><a href="#paiement">Paiement</a></li>
+                <li><a href="#etablissements">Établissements</a></li>
+                <li><a href="#espace-parent">Espace parent</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            
+            <div class="nav-icons">
+                <a href="#" class="nav-icon"><i class="fas fa-search"></i></a>
+                <a href="#" class="nav-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">1</span>
+                </a>
+                <a href="#" class="btn-login"><i class="fas fa-user"></i> Connexion</a>
+                <a href="#" class="btn-signup"><i class="fas fa-user-plus"></i> Inscription</a>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <!-- ===== HERO SECTION ===== -->
+        <section id="accueil" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-flag"></i> PLATEFORME NATIONALE • AGRÉÉE MENET/DESPS
+                    </div>
+                    <h1>
+                        Inscription et paiement <span>scolaire</span><br>
+                        en ligne en Côte d'Ivoire
+                    </h1>
+                    <p>Payez les frais d'inscription, de scolarité, de cantine et de transport de vos enfants en toute sécurité. Orange Money, MTN MoMo, Wave, Cartes bancaires et USSD.</p>
+                    <div class="hero-buttons">
+                        <a href="#inscription" class="btn btn-primary btn-large">
+                            <i class="fas fa-graduation-cap"></i> Inscrire mon enfant
+                        </a>
+                        <a href="#paiement" class="btn btn-outline btn-large">
+                            <i class="fas fa-credit-card"></i> Payer les frais
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Élèves ivoiriens">
+                    <div class="hero-offer">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>Inscription express • Code USSD *144*421#</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SERVICES PRINCIPAUX ===== -->
+        <section class="services">
+            <div class="container">
+                <div class="section-header text-center" style="margin-bottom: 40px;">
+                    <span class="section-subtitle">TROIS SERVICES ESSENTIELS</span>
+                    <h2 class="section-title">Simplifiez la <span>scolarité</span></h2>
+                </div>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h3 class="service-title">Inscription administrative</h3>
+                        <p class="service-desc">Inscription obligatoire pour tous les élèves du secondaire avant l'inscription physique. Frais MENET : 6 000 FCFA (public) / 3 000 FCFA (privé).</p>
+                        <a href="#" class="service-link">Inscrire <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h3 class="service-title">Paiement des frais</h3>
+                        <p class="service-desc">Écolage, cantine, transport, uniformes, manuels. Paiement en ligne sécurisé. Reçu instantané par SMS et email.</p>
+                        <a href="#" class="service-link">Payer <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3 class="service-title">Paiement USSD</h3>
+                        <p class="service-desc">Sans smartphone ni internet. Composez les codes USSD de votre opérateur pour payer les frais d'inscription en quelques secondes.</p>
+                        <a href="#" class="service-link">Composer <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PLATEFORME OFFICIELLE MENET/DESPS ===== -->
+        <section class="platform-official">
+            <div class="container">
+                <div class="official-grid">
+                    <div class="official-content">
+                        <span class="official-badge"><i class="fas fa-shield-alt"></i> OFFICIEL • MINISTÈRE</span>
+                        <h2>Inscription administrative obligatoire</h2>
+                        <p style="color: var(--grey-dark); margin-bottom: 25px; font-size: 1.1rem;">
+                            Avant toute inscription physique dans un établissement secondaire, chaque élève doit obligatoirement effectuer son inscription administrative via la plateforme du Ministère de l'Éducation Nationale.
+                        </p>
+                        
+                        <div class="fee-card">
+                            <h4 style="color: var(--blue-ci); margin-bottom: 20px;">Frais d'inscription 2026-2027</h4>
+                            <div class="fee-row">
+                                <span class="fee-label">🏫 Établissements publics</span>
+                                <span class="fee-value">6 000 FCFA <small>TTC</small></span>
+                            </div>
+                            <div class="fee-row">
+                                <span class="fee-label">🏛️ Établissements privés</span>
+                                <span class="fee-value">3 000 FCFA <small>TTC</small></span>
+                            </div>
+                            <p style="color: var(--grey-dark); font-size: 0.85rem; margin-top: 20px;">
+                                * Paiement unique, non remboursable, valable pour l'année scolaire.
+                            </p>
+                        </div>
+                        
+                        <h4 style="color: var(--blue-ci); margin: 30px 0 15px;">📱 Codes USSD par opérateur</h4>
+                        <div class="ussd-codes">
+                            <div class="ussd-item">
+                                <i class="fas fa-circle" style="color: #FF6B35;"></i>
+                                <div>
+                                    <div style="font-size: 0.7rem; color: var(--grey-dark);">Orange</div>
+                                    <span class="ussd-code">*144*421#</span>
+                                </div>
+                            </div>
+                            <div class="ussd-item">
+                                <i class="fas fa-circle" style="color: #FFC107;"></i>
+                                <div>
+                                    <div style="font-size: 0.7rem; color: var(--grey-dark);">MTN</div>
+                                    <span class="ussd-code">*133*200#</span>
+                                </div>
+                            </div>
+                            <div class="ussd-item">
+                                <i class="fas fa-circle" style="color: #00B8D9;"></i>
+                                <div>
+                                    <div style="font-size: 0.7rem; color: var(--grey-dark);">Moov</div>
+                                    <span class="ussd-code">*155*7*6#</span>
+                                </div>
+                            </div>
+                            <div class="ussd-item">
+                                <i class="fas fa-university" style="color: var(--green-ci);"></i>
+                                <div>
+                                    <div style="font-size: 0.7rem; color: var(--grey-dark);">TrésorPay</div>
+                                    <span class="ussd-code">*760*2*5#</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <a href="#" style="display: inline-block; margin-top: 30px; color: var(--orange-ci); font-weight: 700;">
+                            Accéder à la plateforme education.gouv.ci <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="official-image">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1422&q=80" alt="Ministère Éducation Nationale Côte d'Ivoire">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== MOYENS DE PAIEMENT ===== -->
+        <section id="paiement" class="payment-methods">
+            <div class="container">
+                <div class="section-header text-center" style="margin-bottom: 40px;">
+                    <span class="section-subtitle">MOYENS DE PAIEMENT</span>
+                    <h2 class="section-title">Payez en <span>toute simplicité</span></h2>
+                    <p style="color: var(--grey-dark); max-width: 700px; margin: 20px auto 0;">Mobile Money, cartes bancaires, USSD, virement — choisissez votre mode de paiement.</p>
+                </div>
+                
+                <div class="methods-grid">
+                    <div class="method-card">
+                        <div class="method-icon">
+                            <i class="fas fa-circle" style="color: #FF6B35;"></i>
+                        </div>
+                        <h3 class="method-title">Orange Money</h3>
+                        <p class="method-desc">Paiement instantané • Frais 0%</p>
+                    </div>
+                    <div class="method-card">
+                        <div class="method-icon">
+                            <i class="fas fa-circle" style="color: #FFC107;"></i>
+                        </div>
+                        <h3 class="method-title">MTN MoMo</h3>
+                        <p class="method-desc">Paiement instantané • Frais 0%</p>
+                    </div>
+                    <div class="method-card">
+                        <div class="method-icon">
+                            <i class="fas fa-wave-square" style="color: #00B8D9;"></i>
+                        </div>
+                        <h3 class="method-title">Wave</h3>
+                        <p class="method-desc">Paiement instantané • Frais 0%</p>
+                    </div>
+                    <div class="method-card">
+                        <div class="method-icon">
+                            <i class="fas fa-circle" style="color: #009E60;"></i>
+                        </div>
+                        <h3 class="method-title">Moov Money</h3>
+                        <p class="method-desc">Paiement instantané • Frais 0%</p>
+                    </div>
+                    <div class="method-card">
+                        <div class="method-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h3 class="method-title">Cartes bancaires</h3>
+                        <p class="method-desc">Visa, Mastercard • Frais 1.8%</p>
+                    </div>
+                    <div class="method-card">
+                        <div class="method-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <h3 class="method-title">TrésorPay</h3>
+                        <p class="method-desc">Paiement via Trésor Public</p>
+                    </div>
+                    <div class="method-card">
+                        <div class="method-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3 class="method-title">USSD</h3>
+                        <p class="method-desc">Sans internet • *144*421#</p>
+                    </div>
+                    <div class="method-card">
+                        <div class="method-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h3 class="method-title">Virement bancaire</h3>
+                        <p class="method-desc">Compte scolaire dédié</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 50px;">
+                    <a href="#" class="btn btn-outline">Voir tous les moyens de paiement <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ÉTAPES D'INSCRIPTION ===== -->
+        <section id="inscription" class="steps">
+            <div class="container">
+                <div class="section-header text-center" style="margin-bottom: 40px;">
+                    <span class="section-subtitle">GUIDE ÉTAPE PAR ÉTAPE</span>
+                    <h2 class="section-title">Comment <span>inscrire</span> votre enfant ?</h2>
+                </div>
+                
+                <div class="steps-grid">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <h3 class="step-title">Paiement MENET</h3>
+                        <p class="step-desc">Payez 6 000 FCFA (public) ou 3 000 FCFA (privé) via Mobile Money, USSD ou carte.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <h3 class="step-title">Reçu SMS/Email</h3>
+                        <p class="step-desc">Vous recevez un numéro d'inscription unique à présenter à l'établissement.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <h3 class="step-title">Inscription physique</h3>
+                        <p class="step-desc">Rendez-vous dans l'établissement avec le reçu et les documents requis.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <h3 class="step-title">Paiement frais scolaires</h3>
+                        <p class="step-desc">Réglez l'écolage, la cantine, le transport directement en ligne.</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 50px;">
+                    <a href="#" class="btn btn-primary">Commencer l'inscription</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ÉTABLISSEMENTS PARTENAIRES ===== -->
+        <section id="etablissements" class="schools">
+            <div class="container">
+                <div class="section-header text-center" style="margin-bottom: 40px;">
+                    <span class="section-subtitle">ÉTABLISSEMENTS PARTENAIRES</span>
+                    <h2 class="section-title">Ils nous font <span>confiance</span></h2>
+                </div>
+                
+                <div class="schools-grid">
+                    <div class="school-card">
+                        <div class="school-icon">
+                            <i class="fas fa-school"></i>
+                        </div>
+                        <div class="school-info">
+                            <h4>Collège Saint-Viateur</h4>
+                            <p>Yopougon • Abidjan</p>
+                            <span class="school-tag">Privé</span>
+                        </div>
+                    </div>
+                    <div class="school-card">
+                        <div class="school-icon">
+                            <i class="fas fa-school"></i>
+                        </div>
+                        <div class="school-info">
+                            <h4>Lycée Classique</h4>
+                            <p>Abidjan • Plateau</p>
+                            <span class="school-tag">Public</span>
+                        </div>
+                    </div>
+                    <div class="school-card">
+                        <div class="school-icon">
+                            <i class="fas fa-school"></i>
+                        </div>
+                        <div class="school-info">
+                            <h4>Collège Notre-Dame</h4>
+                            <p>Bouaké</p>
+                            <span class="school-tag">Privé</span>
+                        </div>
+                    </div>
+                    <div class="school-card">
+                        <div class="school-icon">
+                            <i class="fas fa-school"></i>
+                        </div>
+                        <div class="school-info">
+                            <h4>Lycée Moderne</h4>
+                            <p>Yamoussoukro</p>
+                            <span class="school-tag">Public</span>
+                        </div>
+                    </div>
+                    <div class="school-card">
+                        <div class="school-icon">
+                            <i class="fas fa-school"></i>
+                        </div>
+                        <div class="school-info">
+                            <h4>Collège Sainte-Marie</h4>
+                            <p>Cocody • Abidjan</p>
+                            <span class="school-tag">Privé</span>
+                        </div>
+                    </div>
+                    <div class="school-card">
+                        <div class="school-icon">
+                            <i class="fas fa-school"></i>
+                        </div>
+                        <div class="school-info">
+                            <h4>Lycée Scientifique</h4>
+                            <p>Korhogo</p>
+                            <span class="school-tag">Public</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 50px;">
+                    <a href="#" class="btn btn-outline">Voir tous les établissements</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SIMULATEUR DE FRAIS ===== -->
+        <section class="simulator">
+            <div class="container">
+                <div class="simulator-container">
+                    <h2 class="simulator-title">💰 Simulez les frais de scolarité</h2>
+                    <p style="color: rgba(255,255,255,0.9); margin-bottom: 30px; font-size: 1.1rem;">
+                        Sélectionnez l'établissement et la classe pour obtenir le montant total à payer (inscription, scolarité, cantine, transport).
+                    </p>
+                    
+                    <div class="simulator-form">
+                        <div class="form-group">
+                            <label>📌 Établissement</label>
+                            <select>
+                                <option>Collège Saint-Viateur</option>
+                                <option>Lycée Classique</option>
+                                <option>Collège Notre-Dame</option>
+                                <option>Lycée Moderne</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>🎓 Classe / Niveau</label>
+                            <select>
+                                <option>6ème</option>
+                                <option>5ème</option>
+                                <option>4ème</option>
+                                <option>3ème</option>
+                                <option>2nde</option>
+                                <option>1ère</option>
+                                <option>Tle</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>📋 Options</label>
+                            <select>
+                                <option>Externat simple</option>
+                                <option>Demi-pension</option>
+                                <option>Internat</option>
+                                <option>Transport inclus</option>
+                            </select>
+                        </div>
+                        <div class="simulator-result">
+                            Total: 245 000 FCFA
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 30px;">
+                        <a href="#" class="btn btn-primary">Payer en ligne</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ESPACE ÉTABLISSEMENT ===== -->
+        <section class="espace-etablissement">
+            <div class="container">
+                <div class="etablissement-grid">
+                    <div class="etablissement-content">
+                        <span class="section-subtitle">ESPACE ÉTABLISSEMENT</span>
+                        <h2>Vous êtes un collège ou un lycée ?</h2>
+                        <p style="color: var(--grey-dark); margin-bottom: 25px; font-size: 1.1rem;">
+                            Rejoignez notre réseau d'établissements partenaires. Gérez les inscriptions, les paiements et les reçus en temps réel. Application mobile, tableau de bord, support dédié.
+                        </p>
+                        
+                        <ul class="etablissement-features">
+                            <li><i class="fas fa-check-circle"></i> Collecte automatisée des frais de scolarité</li>
+                            <li><i class="fas fa-check-circle"></i> Gestion des cantines et transports</li>
+                            <li><i class="fas fa-check-circle"></i> Émission de reçus et factures</li>
+                            <li><i class="fas fa-check-circle"></i> Support technique 7j/7</li>
+                        </ul>
+                        
+                        <a href="#" class="etablissement-btn">
+                            <i class="fas fa-building"></i> Devenir partenaire
+                        </a>
+                    </div>
+                    <div class="etablissement-image">
+                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Établissement scolaire">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TÉMOIGNAGES ===== -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-header text-center" style="margin-bottom: 40px;">
+                    <span class="section-subtitle">TÉMOIGNAGES</span>
+                    <h2 class="section-title">Ce qu'ils disent de <span>SCOLARIS CI</span></h2>
+                </div>
+                
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"</div>
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Parent">
+                            </div>
+                            <div class="testimonial-info">
+                                <h4>Koffi N'Guessan</h4>
+                                <span>Parent d'élève, Abidjan</span>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"Fini les files d'attente à la banque. Je paie la scolarité de mes deux enfants en 2 minutes avec Orange Money. Le reçu arrive instantanément par SMS."</p>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"</div>
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">
+                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Directeur">
+                            </div>
+                            <div class="testimonial-info">
+                                <h4>Jean Kouamé</h4>
+                                <span>Directeur, Collège Saint-Viateur</span>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"Notre établissement a réduit de 80% le temps consacré à la gestion des frais de scolarité. Tout est centralisé, les parents sont satisfaits."</p>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CONTACT & SUPPORT ===== -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <div class="section-header text-center" style="margin-bottom: 40px;">
+                    <span class="section-subtitle">BESOIN D'AIDE ?</span>
+                    <h2 class="section-title">Contactez notre <span>équipe</span></h2>
+                </div>
+                
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h3>SCOLARIS CI</h3>
+                        <p>Plateforme agréée par le Ministère de l'Éducation Nationale et de l'Alphabétisation. Support disponible 7j/7.</p>
+                        
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <i class="fas fa-phone-alt"></i>
+                                <div>
+                                    <h4>ASSISTANCE</h4>
+                                    <p>+225 07 08 43 21 72</p>
+                                    <p>+225 05 04 12 34 56</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <h4>EMAIL</h4>
+                                    <p>support@scolaris.ci</p>
+                                    <p>etablissements@scolaris.ci</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <h4>BUREAU</h4>
+                                    <p>Abidjan - Plateau, Tour B</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-social">
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-telegram"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <h3 style="color: var(--blue-ci); margin-bottom: 25px;">Écrivez-nous</h3>
+                        <form id="contactForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <input type="text" placeholder="Prénom" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" placeholder="Nom" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <input type="email" placeholder="Email" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="tel" placeholder="Téléphone">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <select required>
+                                    <option value="">Sujet de votre demande</option>
+                                    <option value="inscription">Inscription administrative</option>
+                                    <option value="paiement">Paiement des frais</option>
+                                    <option value="etablissement">Devenir partenaire</option>
+                                    <option value="support">Support technique</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <textarea rows="4" placeholder="Votre message..." required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i class="fas fa-paper-plane"></i> Envoyer
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <div class="logo-icon">📚</div>
+                        <div class="logo-text">
+                            <span class="logo-main">SCOLARIS</span>
+                            <span class="logo-sub">CI</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Plateforme nationale d'inscription et de paiement scolaire en Côte d'Ivoire. Agréée par le Ministère de l'Éducation Nationale et de l'Alphabétisation. Plus de 500 établissements partenaires.
+                    </p>
+                    <div class="footer-partenaires">
+                        <i class="fas fa-circle" style="color: #FF6B35;"></i>
+                        <i class="fas fa-circle" style="color: #FFC107;"></i>
+                        <i class="fas fa-circle" style="color: #009E60;"></i>
+                        <i class="fas fa-wave-square" style="color: #00B8D9;"></i>
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>PARENTS</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Inscription en ligne</a></li>
+                        <li><a href="#">Paiement des frais</a></li>
+                        <li><a href="#">Reçu & historique</a></li>
+                        <li><a href="#">Codes USSD</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>ÉTABLISSEMENTS</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Devenir partenaire</a></li>
+                        <li><a href="#">Espace établissement</a></li>
+                        <li><a href="#">API de paiement</a></li>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Tarifs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>CONTACT</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone-alt"></i> +225 07 08 43 21 72</li>
+                        <li><i class="fas fa-envelope"></i> support@scolaris.ci</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Abidjan, Côte d'Ivoire</li>
+                        <li><i class="fas fa-clock"></i> 7j/7 • 8h-20h</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 SCOLARIS CI - Plateforme officielle d'inscription et paiement scolaire. Tous droits réservés. Agrément MENET n°2025-0123.</p>
+                <div class="footer-legal">
+                    <a href="#">Mentions légales</a>
+                    <a href="#">CGU</a>
+                    <a href="#">Politique de confidentialité</a>
+                    <a href="#">Sécurité</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Navigation mobile
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                menuToggle.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+        }
+
+        // Fermer le menu au clic sur un lien
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const backToTop = document.getElementById('backToTop');
+            
+            if (window.scrollY > 100) {
+                navbar.style.boxShadow = '0 5px 20px rgba(0,90,156,0.08)';
+                backToTop.classList.add('visible');
+            } else {
+                navbar.style.boxShadow = '0 2px 8px rgba(0,0,0,0.05)';
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // Back to top
+        document.getElementById('backToTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Active navigation
+        const sections = document.querySelectorAll('section[id]');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            document.querySelectorAll('.nav-menu a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Formulaire de contact
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('📩 Merci pour votre message ! Notre équipe vous répondra sous 24h.');
+                this.reset();
+            });
+        }
+
+        // Simulation de paiement
+        document.querySelectorAll('.btn-primary, .btn-signup, .simulator-result').forEach(btn => {
+            if (btn.addEventListener) {
+                btn.addEventListener('click', function(e) {
+                    if (this.classList.contains('btn-primary') || this.classList.contains('btn-signup') || this.classList.contains('simulator-result')) {
+                        e.preventDefault();
+                        alert('🔐 Redirection vers la passerelle de paiement sécurisée...');
+                    }
+                });
+            }
+        });
+
+        // Langue
+        document.querySelectorAll('.top-lang a').forEach(lang => {
+            lang.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.top-lang a').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
